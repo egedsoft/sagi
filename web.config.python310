@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <system.webServer>
+        <handlers>
+            <add name="Python FastCGI" 
+                 path="*" 
+                 verb="*" 
+                 modules="FastCgiModule" 
+                 scriptProcessor="C:\Python310\python.exe|C:\Python310\Lib\site-packages\wfastcgi.py" 
+                 resourceType="Unspecified" 
+                 requireAccess="Script" />
+        </handlers>
+        
+        <rewrite>
+            <rules>
+                <rule name="Static Files" stopProcessing="true">
+                    <match url="^/static/.*" />
+                    <action type="Rewrite" url="static/{R:0}" />
+                </rule>
+            </rules>
+        </rewrite>
+        
+        <defaultDocument>
+            <files>
+                <clear />
+                <add value="app.py" />
+            </files>
+        </defaultDocument>
+        
+        <httpErrors errorMode="Detailed" />
+        
+        <asp scriptErrorSentToBrowser="true"/>
+    </system.webServer>
+    
+    <appSettings>
+        <!-- Required settings -->
+        <add key="PYTHONPATH" value="C:\inetpub\wwwroot\your-app-folder" />
+        <add key="WSGI_HANDLER" value="app.app" />
+        <add key="WSGI_LOG" value="C:\inetpub\logs\wfastcgi.log" />
+    </appSettings>
+</configuration>
